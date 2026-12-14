@@ -56,6 +56,26 @@ class ABB {
   inorden() { return this.recorrer('inorden'); }
   postorden() { return this.recorrer('postorden'); }
 
+  altura() {
+    function medir(nodo) {
+      return nodo ? 1 + Math.max(medir(nodo.izquierdo), medir(nodo.derecho)) : -1;
+    }
+    return medir(this.raiz);
+  }
+
+  rango(desde, hasta) {
+    if (desde > hasta) return [];
+    const claves = [];
+    function visitar(nodo) {
+      if (!nodo) return;
+      if (desde < nodo.codigo) visitar(nodo.izquierdo);
+      if (desde <= nodo.codigo && nodo.codigo <= hasta) claves.push(nodo.codigo);
+      if (nodo.codigo < hasta) visitar(nodo.derecho);
+    }
+    visitar(this.raiz);
+    return claves;
+  }
+
   minimo(nodo = this.raiz) {
     if (!nodo) return null;
     while (nodo.izquierdo) nodo = nodo.izquierdo;
