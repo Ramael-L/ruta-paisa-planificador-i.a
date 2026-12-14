@@ -1,0 +1,51 @@
+'use strict';
+
+class ABB {
+  constructor() {
+    this.raiz = null;
+  }
+
+  insertar(codigo, valor = codigo) {
+    if (!Number.isInteger(codigo)) throw new TypeError('La clave debe ser un entero');
+    const nuevo = { codigo, valor, izquierdo: null, derecho: null };
+    if (!this.raiz) {
+      this.raiz = nuevo;
+      return true;
+    }
+    let nodo = this.raiz;
+    while (true) {
+      if (nodo.codigo === codigo) return false;
+      const lado = codigo < nodo.codigo ? 'izquierdo' : 'derecho';
+      if (!nodo[lado]) {
+        nodo[lado] = nuevo;
+        return true;
+      }
+      nodo = nodo[lado];
+    }
+  }
+
+  buscar(codigo) {
+    let nodo = this.raiz;
+    let comparaciones = 0;
+    while (nodo) {
+      comparaciones++;
+      if (nodo.codigo === codigo) return { valor: nodo.valor, encontrado: true, comparaciones };
+      nodo = codigo < nodo.codigo ? nodo.izquierdo : nodo.derecho;
+    }
+    return { valor: null, encontrado: false, comparaciones };
+  }
+
+  minimo(nodo = this.raiz) {
+    if (!nodo) return null;
+    while (nodo.izquierdo) nodo = nodo.izquierdo;
+    return nodo.codigo;
+  }
+
+  maximo(nodo = this.raiz) {
+    if (!nodo) return null;
+    while (nodo.derecho) nodo = nodo.derecho;
+    return nodo.codigo;
+  }
+}
+
+module.exports = { ABB };
