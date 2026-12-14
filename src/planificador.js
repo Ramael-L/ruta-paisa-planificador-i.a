@@ -3,16 +3,24 @@
 const { estaciones } = require('./dominio/red');
 const { crearGrafo } = require('./red');
 const { bfs } = require('./retos/rutas');
+const { tareas, conCiclo, corregidas, planificarMantenimiento } = require('./retos/mantenimiento');
 
 function convertirCodigo(texto) {
   return /^\d+$/.test(texto ?? '') ? Number(texto) : NaN;
 }
 
 function ejecutar(argumentos, salida = console) {
+  if (argumentos.length === 1 && argumentos[0] === '--mantenimiento') {
+    const inicial = planificarMantenimiento(conCiclo, tareas);
+    const corregido = planificarMantenimiento(corregidas, tareas);
+    salida.log('Ciclo detectado: ' + inicial.ciclo.join(' → '));
+    salida.log('Orden corregido: ' + corregido.orden.join(' → '));
+    return 0;
+  }
   const [origenTexto, destinoTexto, ...opciones] = argumentos;
   if (argumentos.length < 2 || (opciones.length !== 0
     && (opciones[0] !== '--cerradas' || opciones.length < 2))) {
-    salida.error('Uso: node src/planificador.js ORIGEN DESTINO [--cerradas CODIGO[,CODIGO] ...]');
+    salida.error('Uso: node src/planificador.js ORIGEN DESTINO [--cerradas CODIGO[,CODIGO] ...] | --mantenimiento');
     return 2;
   }
 
