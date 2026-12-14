@@ -1,3 +1,3 @@
-# ruta-paisa-planificador-i.a
+# Ruta Paisa: planificador de viajes
 
-Semana 4 de Algoritmia 2. Implementación y guía de estudio con asistencia de IA.
+Proyecto de Algoritmia 2, semana 4. Usa Node.js sin dependencias. No representa un mapa oficial del Metro de Medellín: es la red de práctica de RIWI.
