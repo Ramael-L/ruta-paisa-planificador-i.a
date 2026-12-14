@@ -35,6 +35,27 @@ class ABB {
     return { valor: null, encontrado: false, comparaciones };
   }
 
+  recorrer(orden = 'inorden') {
+    if (!['preorden', 'inorden', 'postorden'].includes(orden)) {
+      throw new RangeError('Orden de recorrido no admitido');
+    }
+    const resultado = [];
+    function visitar(nodo) {
+      if (!nodo) return;
+      if (orden === 'preorden') resultado.push(nodo.codigo);
+      visitar(nodo.izquierdo);
+      if (orden === 'inorden') resultado.push(nodo.codigo);
+      visitar(nodo.derecho);
+      if (orden === 'postorden') resultado.push(nodo.codigo);
+    }
+    visitar(this.raiz);
+    return resultado;
+  }
+
+  preorden() { return this.recorrer('preorden'); }
+  inorden() { return this.recorrer('inorden'); }
+  postorden() { return this.recorrer('postorden'); }
+
   minimo(nodo = this.raiz) {
     if (!nodo) return null;
     while (nodo.izquierdo) nodo = nodo.izquierdo;
