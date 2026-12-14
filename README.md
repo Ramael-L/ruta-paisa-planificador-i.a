@@ -59,3 +59,6 @@ BFS minimiza el número de tramos. Las letras indican la línea de cada tramo; u
 - `feat/analisis-operativo`: duplicados, demanda, mantenimiento y pruebas. Hito `v1.0`.
 
 Los avances se registraron con Conventional Commits. Los recorridos se explican en la [bitácora](BITACORA.md), el árbol en el [diagrama](docs/arbol.md) y la práctica oral en el [guion](docs/sustentacion.md). Versión preparada con asistencia de IA.
+
+## Guía de estudio
+La [guía paso a paso de los 12 MiniRetos](docs/guia-miniretos.md) incluye archivos, ejemplos ejecutables y preguntas de sustentación.
